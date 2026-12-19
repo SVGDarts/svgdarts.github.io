@@ -2381,7 +2381,7 @@ function getPrevMetricVal(playerName, metric) {
             mainSpan.textContent = mainValNode ? mainValNode.textContent.trim() : '';
             horizontalRow.appendChild(mainSpan);
 
-            diffDiv.className = "inline-flex items-center gap-10.5";
+            diffDiv.className = "inline-flex items-center gap-2";
             diffDiv.style.fontSize = "1.10rem"; 
             horizontalRow.appendChild(diffDiv);
 
@@ -2782,13 +2782,13 @@ function getPrevMetricVal(playerName, metric) {
       });
 
       if (!pastMatches.length) {
-        pastTbody.innerHTML = `<tr><td colspan="7" class="px-6 py-8 text-center text-neutral-500">Keine Spiele in den letzten 7 Tagen.</td></tr>`;
+        pastTbody.innerHTML = `<tr><td colspan="6" class="px-6 py-8 text-center text-neutral-500">Keine Spiele in den letzten 7 Tagen.</td></tr>`;
       } else {
         pastTbody.innerHTML = pastMatches.map(createMatchRowHTML).join('');
       }
 
       if (!upcomingMatches.length) {
-        upcomingTbody.innerHTML = `<tr><td colspan="7" class="px-6 py-8 text-center text-neutral-500">Keine Spiele gefunden.</td></tr>`;
+        upcomingTbody.innerHTML = `<tr><td colspan="6" class="px-6 py-8 text-center text-neutral-500">Keine Spiele gefunden.</td></tr>`;
       } else {
         upcomingTbody.innerHTML = upcomingMatches.map(createMatchRowHTML).join('');
       }
@@ -2831,7 +2831,7 @@ function getPrevMetricVal(playerName, metric) {
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="px-6 py-8 text-center text-neutral-500">Keine Spiele gefunden.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-8 text-center text-neutral-500">Keine Spiele gefunden.</td></tr>`;
         return;
       }
       tbody.innerHTML = filtered.map(createMatchRowHTML).join('');
@@ -2940,6 +2940,8 @@ function getPrevMetricVal(playerName, metric) {
           const totTotal = single.total + double.total;
           return totTotal > 0 ? (totWins / totTotal) * 100 : 0;
         }
+        if (key === 'duration') return parseDurationToSeconds(item.duration);
+        return 0;
       };
 
       sortedData.sort((a, b) => {
@@ -3822,8 +3824,7 @@ function openMatchReportModal(reportUrl, title = 'Spielbericht', meta = '') {
     window.renderTeamStatsChart = renderTeamStatsChart;
     window.renderPlayerDevChart = renderPlayerDevChart;
     window.populatePlayerDevFilters = populatePlayerDevFilters;
-    window.renderRanking = renderRanking;
-    window.renderOrga = renderOrga;
+        window.renderOrga = renderOrga;
     function renderRanking() {
       const tbody = document.getElementById('rankingTable');
       const headerEl = document.getElementById('rankingStatHeaderName');
